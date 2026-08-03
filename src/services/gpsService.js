@@ -1,25 +1,19 @@
 import API from "../api/axios";
 
-export const getLiveLocation = async (deviceId) => {
-  const token = localStorage.getItem("token");
-
-  const response = await API.get(`/gps/live/${deviceId}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
-
+// Live GPS
+export const getLatestLocation = async (deviceId) => {
+  const response = await API.get(`/gps/live/${deviceId}`);
   return response.data;
 };
 
+// History
 export const getLocationHistory = async (deviceId) => {
-  const token = localStorage.getItem("token");
+  const response = await API.get(`/gps/history/${deviceId}`);
+  return response.data;
+};
 
-  const response = await API.get(`/gps/history/${deviceId}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
-
+// Update
+export const updateLocation = async (locationData) => {
+  const response = await API.post("/gps/update", locationData);
   return response.data;
 };
